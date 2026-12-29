@@ -5,14 +5,15 @@ do not keep in its own history. esp32sim fetches them by URL pinned to a commit 
 and checks each file's SHA-256, the way `tools/fetch-rom-elfs.sh` fetches the mask ROMs; a copy
 already present with the right hash is never downloaded again.
 
-The rule in esp32sim: an image the web page runs may be committed there if it is small; anything
-over 1 MB, and any set of images only the tests boot, lives here. Each directory holds the images,
+New and updated images live here, whatever their size, whether the web page or the tests boot them.
+Small images committed to esp32sim before that rule are still there. Each directory holds the images,
 a `SHA256SUMS` file, the licence notices for what the images contain, and a README naming the
 source example, the IDF version and the configuration of every file.
 
 | Directory | Contents | Fetched by |
 | --- | --- | --- |
 | `p4/` | ESP32-P4 example images (hello_world on two cores, sd_card, tusb_msc, ESP-Hosted station) and the ESP32-C6 ESP-Hosted slave | `tools/fetch-p4-firmware.sh` |
+| `s3/` | ORRERY for the Cardputer ADV (ESP32-S3), the page demo | `tools/fetch-s3-firmware.sh` |
 
 ## Adding an image
 
